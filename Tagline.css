@@ -1,0 +1,38 @@
+/* Tagline section — cream bg, big script title + one-line tagline.
+   Matches reference: py-24 px-6, text-center. */
+
+.tagline-section { padding: 96px 24px; text-align: center; }
+
+.tagline-inner { animation: fadeUp 0.9s var(--transition-elegant) both; }
+
+.tagline-title {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1;
+  color: hsl(var(--rose-deep));
+  margin: 8px 0 0;
+}
+@media (min-width: 640px) { .tagline-title { font-size: 60px; } }
+
+.tagline-emblem {
+  color: hsl(var(--gold));
+  font-size: 22px;
+  opacity: 0.75;
+  margin: 18px 0 0;
+}
+
+.tagline-line {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  color: hsl(var(--muted-foreground));
+  max-width: 640px;
+  margin: 18px auto 0;
+  line-height: 1.55;
+}
+@media (min-width: 640px) { .tagline-line { font-size: 20px; } }
+
+@media (max-width: 639px) {
+  .tagline-section { padding: 64px 16px; }
+}

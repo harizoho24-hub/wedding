@@ -1,0 +1,171 @@
+/* Envelope landing — sage background, square envelope,
+   dense white floral filigree across the whole face,
+   gold wax seal in the centre. */
+
+.envelope-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  cursor: pointer;
+  background: linear-gradient(135deg, rgb(201, 219, 189), rgb(170, 191, 155));
+  position: relative;
+  overflow: hidden;
+  transition: opacity 0.8s var(--transition-elegant), transform 0.8s var(--transition-elegant);
+}
+.envelope-screen.is-opening {
+  opacity: 0;
+  transform: translateY(-30px);
+  pointer-events: none;
+}
+
+/* Drifting pink petals on the sage backdrop */
+.sage-petal {
+  position: absolute;
+  bottom: -40px;
+  pointer-events: none;
+  opacity: 0;
+  animation: sagePetalDrift var(--d, 16s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes sagePetalDrift {
+  0%   { opacity: 0; transform: translateY(0) rotate(0); }
+  10%  { opacity: 0.85; }
+  90%  { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-105vh) rotate(360deg); }
+}
+
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+  max-width: 520px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Square envelope */
+.envelope {
+  position: relative;
+  width: min(420px, 86vw);
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(160deg, hsl(95 22% 72%), hsl(95 22% 60%));
+  border-radius: 6px;
+  box-shadow:
+    0 32px 70px hsl(95 30% 25% / 0.3),
+    0 10px 24px hsl(95 30% 25% / 0.2);
+  overflow: hidden;
+  animation: fadeUp 0.9s var(--transition-elegant) both;
+  transition: transform 0.8s var(--transition-elegant), opacity 0.8s var(--transition-elegant);
+}
+/* Inner border only on the SVG variant; the photo override looks
+   cleaner without an extra ring on top of the artwork. */
+.envelope:not(.envelope--photo)::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 4;
+}
+/* When the user's downloaded floral image is used, the artwork already
+   includes its own wax seal — we cover it with the H&A seal below. */
+.envelope--photo { background: transparent; }
+.envelope--photo.envelope--open { transform: scale(0.97); opacity: 0; }
+
+.envelope-floral,
+.envelope-floral-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  object-fit: cover;
+}
+
+/* V-flap, sits on top of the floral until opened */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(170deg, hsl(95 22% 68%), hsl(95 22% 56%));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  z-index: 2;
+  transform-origin: top center;
+  transition: transform 0.9s var(--transition-elegant);
+  overflow: hidden;
+}
+.envelope-flap .flap-floral {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.envelope--open .envelope-flap { transform: scaleY(0.001); }
+
+/* Gold wax seal */
+.envelope-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 30%, #f3c779 0%, #d4a017 45%, #b1801f 78%, #946514 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  box-shadow:
+    0 6px 18px hsl(36 40% 25% / 0.45),
+    inset 0 0 0 2px rgba(255,255,255,0.25),
+    inset 0 -8px 18px rgba(0,0,0,0.18);
+  transition: transform 0.6s var(--transition-elegant) 0.2s, opacity 0.5s ease 0.2s;
+}
+.envelope-seal span {
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 4px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.95);
+  text-shadow: 0 1px 1px rgba(0,0,0,0.25);
+}
+.envelope--open .envelope-seal {
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+}
+
+.envelope-eyebrow {
+  font-family: var(--font-script);
+  font-size: clamp(40px, 8vw, 60px);
+  color: hsl(var(--primary));
+  line-height: 1;
+  margin-top: 6px;
+  animation: fadeUp 0.9s var(--transition-elegant) 0.15s both;
+}
+
+.envelope-hint {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  color: hsl(95 25% 28%);
+  letter-spacing: 0.5px;
+  animation: fadeUp 0.9s var(--transition-elegant) 0.3s both;
+}
+
+@media (max-width: 480px) {
+  .envelope { width: min(340px, 86vw); }
+  .envelope-seal { width: 96px; height: 96px; }
+  .envelope-seal span { font-size: 14px; }
+  .envelope-eyebrow { font-size: 44px; }
+  .envelope-hint { font-size: 14px; text-align: center; padding: 0 16px; }
+}

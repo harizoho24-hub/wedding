@@ -1,0 +1,89 @@
+/* Closing footer — brown #3C2C20 bg, cream text. WITH LOVE eyebrow,
+   script names, date, hashtag. Matches reference: py-16 px-6, text-center. */
+
+.closing {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  padding: 64px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.closing-inner {
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.9s var(--transition-elegant) both;
+}
+
+.closing-eyebrow {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 6px;
+  color: hsl(var(--cream));
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.closing-names {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1;
+  color: hsl(var(--cream));
+  margin: 12px 0 0;
+  letter-spacing: 0.5px;
+}
+@media (min-width: 640px) { .closing-names { font-size: 60px; } }
+
+.closing-amp {
+  color: hsl(var(--gold-soft));
+  margin: 0 16px;
+  font-size: 0.7em;
+  display: inline-block;
+  vertical-align: 0.05em;
+}
+
+.closing-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0 0;
+}
+.closing-divider .cd-line {
+  display: inline-block;
+  width: 48px;
+  height: 1px;
+  background: hsl(var(--gold-soft) / 0.4);
+}
+.closing-divider .cd-bloom {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.closing-date {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  color: hsl(var(--background) / 0.9);
+  margin-top: 18px;
+}
+
+.closing-hashtag {
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: hsl(var(--gold-soft));
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+@media (max-width: 639px) {
+  .closing { padding: 48px 16px; }
+  .closing-eyebrow { font-size: 11px; letter-spacing: 4px; }
+  .closing-amp { margin: 0 10px; }
+  .closing-date { font-size: 16px; }
+  .closing-hashtag { font-size: 11px; letter-spacing: 4px; }
+}

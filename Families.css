@@ -1,0 +1,64 @@
+/* Families section — sage-soft bg, "WITH LOVE / The Families" script
+   title above a soft sage rounded card. Matches reference: py-20 px-6. */
+
+.families-section { padding: 80px 24px; text-align: center; }
+
+.families-eyebrow {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: hsl(var(--sage-deep));
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+
+.family-card {
+  max-width: 720px;
+  margin: 28px auto 0;
+  background: hsl(95 30% 92%);
+  border: 1px solid hsl(95 25% 75%);
+  border-radius: 24px;            /* rounded-3xl */
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  animation: fadeUp 0.9s var(--transition-elegant) both;
+  position: relative;
+  z-index: 2;
+}
+
+.family-card-eyebrow {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: hsl(var(--sage-deep));
+  margin: 0 0 14px;
+}
+
+.family-card-emblem {
+  color: hsl(var(--gold));
+  font-size: 18px;
+  opacity: 0.75;
+  margin: 0 0 18px;
+}
+
+.family-card-parents {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.family-parent-line {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.5;
+  color: hsl(var(--foreground));
+  letter-spacing: 0.3px;
+}
+@media (min-width: 640px) { .family-parent-line { font-size: 20px; } }
+
+@media (max-width: 639px) {
+  .families-section { padding: 64px 16px; }
+  .family-card { padding: 32px 22px; margin-top: 22px; }
+}

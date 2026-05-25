@@ -1,0 +1,151 @@
+/* SAVE THE DATE pill (with scratch-to-reveal overlay) + countdown grid */
+
+.std-section {
+  position: relative;
+  padding: 80px 24px;
+  background-color: hsl(var(--cream));
+  text-align: center;
+  overflow: hidden;
+}
+
+.std-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 768px;
+  margin: 0 auto;
+}
+
+/* Cream pill — the underlying "answer" the user reveals */
+.std-card {
+  position: relative;
+  margin: 0 auto 40px;
+  width: 100%;
+  max-width: 28rem;
+  height: 128px;
+  border: 2px solid hsl(var(--gold-soft));
+  border-radius: 16px;
+  background: hsl(var(--cream));
+  box-shadow: var(--shadow-elegant);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.std-card-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: hsl(var(--cream));
+}
+
+.std-label {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.35em;
+  color: hsl(var(--sage-deep));
+  text-transform: uppercase;
+}
+
+.std-date {
+  margin-top: 4px;
+  font-family: var(--font-script);
+  font-size: 36px;
+  line-height: 1.05;
+  color: hsl(var(--rose-deep));
+}
+
+@media (min-width: 640px) {
+  .std-date { font-size: 44px; }
+}
+
+/* Canvas overlay (the gold layer the user scratches off) */
+.std-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 0.7s var(--transition-elegant);
+}
+.std-canvas:active { cursor: grabbing; }
+.std-card.is-revealed .std-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Countdown grid — hidden until scratch is revealed, then fades in */
+.std-countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: stdFadeIn 0.7s var(--transition-elegant) 0.15s forwards;
+}
+@keyframes stdFadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (min-width: 640px) { .std-countdown { gap: 24px; } }
+
+.cb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 68px;
+}
+@media (min-width: 640px) { .cb { min-width: 90px; } }
+
+.cb-square {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid hsl(var(--gold-soft));
+  border-radius: 16px;
+  background: hsl(var(--cream));
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.cb-val {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-feature-settings: 'tnum' 1;
+  color: hsl(var(--rose-deep));
+  line-height: 1;
+}
+@media (min-width: 640px) { .cb-val { font-size: 36px; } }
+
+.cb-label {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: hsl(var(--sage-deep));
+}
+@media (min-width: 640px) { .cb-label { font-size: 13px; } }
+
+/* 4-corner emoji decoration */
+.corner-emoji {
+  position: absolute;
+  font-size: 32px;
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: 1;
+}
+.corner-tl { top: 24px;    left: 16px;  }
+.corner-tr { top: 48px;    right: 24px; font-size: 28px; }
+.corner-bl { bottom: 40px; left: 40px;  font-size: 28px; }
+.corner-br { bottom: 24px; right: 16px; }
+
+@media (max-width: 639px) {
+  .std-section { padding: 56px 16px; }
+  .std-card { height: 110px; }
+  .std-label { font-size: 14px; letter-spacing: 0.3em; }
+  .std-date { font-size: 32px; }
+}

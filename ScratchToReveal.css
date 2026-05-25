@@ -1,0 +1,59 @@
+.scratch-section {
+  background: hsl(38 45% 96%);
+  padding: 50px 24px 70px;
+  text-align: center;
+}
+
+.scratch-container { display: flex; justify-content: center; }
+
+.scratch-pill {
+  position: relative;
+  width: min(520px, 88vw);
+  height: 130px;
+  border-radius: 999px;
+  background: hsl(38 50% 94%);
+  border: 1px solid hsl(36 55% 78%);
+  overflow: hidden;
+  user-select: none;
+  box-shadow: var(--shadow-soft);
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  transition: opacity 0.6s var(--transition-elegant);
+}
+.scratch-pill.is-revealed .scratch-canvas { opacity: 0; pointer-events: none; }
+
+.scratch-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+.scratch-line-sm {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: hsl(var(--accent));
+}
+.scratch-line-lg {
+  font-family: var(--font-script);
+  font-size: clamp(28px, 4vw, 36px);
+  color: hsl(var(--primary));
+  line-height: 1.05;
+  margin: 4px 0 4px;
+}
+
+@media (max-width: 480px) {
+  .scratch-pill { height: 110px; }
+}

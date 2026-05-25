@@ -1,0 +1,139 @@
+/* Hero — full-bleed painted botanical background, centred text overlay.
+   Mirrors the reference structure exactly. */
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Painted botanical background fills the whole hero */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Subtle bottom fade only — bg stays at full opacity, melts into next
+   section only in the last ~10% of height so the painting reads clearly. */
+.hero-bg-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 88%,
+    hsl(var(--cream)) 100%
+  );
+  pointer-events: none;
+}
+
+/* Centred column on top */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 24px 0;
+  animation: fadeUp 1s var(--transition-elegant) both;
+}
+
+.hero-ganesha {
+  color: hsl(var(--rose-deep));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeUp 0.9s var(--transition-elegant) both;
+}
+.hero-ganesha img,
+.hero-ganesha svg {
+  display: block;
+  margin: 0 auto;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
+}
+
+/* "‖ Shree Ganeshaya Namah ‖" */
+.hero-invocation {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.5;
+  color: hsl(var(--rose-deep));
+}
+
+/* Invitation paragraph (max-w-md = 28rem) */
+.hero-invite-paragraph {
+  margin-top: 32px;
+  max-width: 28rem;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.55;
+  color: hsl(var(--rose-deep));
+  animation: fadeUp 0.9s var(--transition-elegant) 0.2s both;
+}
+
+/* Each name is an <h1> wrapping a <span> that holds the actual style */
+.hero-name-h1 {
+  margin-top: 24px;
+  animation: fadeUp 0.9s var(--transition-elegant) 0.3s both;
+}
+.hero-name-h1:last-of-type { margin-top: 8px; }
+
+.hero-name {
+  display: block;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 72px;
+  line-height: 1;
+  color: hsl(var(--rose));
+  letter-spacing: 0.5px;
+}
+
+/* Parents (foreground/80) */
+.hero-parents {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.5;
+  color: hsl(var(--foreground) / 0.8);
+}
+.hero-parents--last { padding-bottom: 48px; }
+
+/* "with" — script italic, rose-deep */
+.hero-with {
+  margin-top: 20px;
+  font-family: var(--font-script);
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1;
+  color: hsl(var(--rose-deep));
+}
+
+/* ── Responsive ── */
+@media (min-width: 640px) {
+  .hero-content { padding-top: 80px; }
+  .hero-invocation { font-size: 20px; }
+  .hero-invite-paragraph { font-size: 18px; }
+  .hero-parents { font-size: 18px; }
+  .hero-name { font-size: 96px; }
+  .hero-with { font-size: 36px; }
+}
+
+@media (min-width: 768px) {
+  .hero-name { font-size: 128px; }
+}

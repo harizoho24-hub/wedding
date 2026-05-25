@@ -1,0 +1,38 @@
+.music-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: hsl(var(--card));
+  color: hsl(var(--primary));
+  border: 1px solid hsl(var(--gold) / 0.5);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 50;
+  transition: background 0.25s var(--transition-elegant),
+              transform 0.2s var(--transition-elegant),
+              box-shadow 0.25s;
+}
+.music-toggle:hover {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  transform: scale(1.05);
+  box-shadow: var(--shadow-gold);
+}
+.music-toggle.is-playing {
+  animation: pulseGold 2.4s ease-in-out infinite;
+}
+
+@media (max-width: 480px) {
+  .music-toggle {
+    bottom: 18px;
+    right: 18px;
+    width: 44px;
+    height: 44px;
+  }
+}

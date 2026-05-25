@@ -1,0 +1,357 @@
+/* ============================================
+   Design tokens — palette + scale match the reference
+   pixel-for-pixel (HSL channels are exact).
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* ── Core HSL palette ── */
+  --background:           38 40% 96%;
+  --foreground:           25 30% 18%;
+  --card:                 38 40% 96%;
+  --card-foreground:      25 30% 18%;
+  --popover:              38 40% 96%;
+  --popover-foreground:   25 30% 18%;
+  --primary:              348 60% 42%;
+  --primary-foreground:   38 40% 96%;
+  --secondary:            95 18% 70%;
+  --secondary-foreground: 25 30% 18%;
+  --muted:                38 30% 90%;
+  --muted-foreground:     25 15% 40%;
+  --accent:               36 45% 60%;
+  --accent-foreground:    25 30% 18%;
+  --destructive:          0 70% 45%;
+  --destructive-foreground: 38 40% 96%;
+  --border:               36 30% 80%;
+  --input:                36 30% 80%;
+  --ring:                 348 60% 42%;
+
+  /* ── Themed colour stops (rose / sage / gold / cream) ── */
+  --sage:        95 22% 65%;
+  --sage-soft:   95 30% 88%;
+  --sage-deep:   95 25% 45%;
+  --cream:       38 50% 95%;
+  --gold:        36 55% 55%;
+  --gold-soft:   36 60% 75%;
+  --rose:        348 60% 50%;
+  --rose-deep:   348 65% 35%;
+  --ink:         25 30% 18%;
+
+  /* ── Gradients ── */
+  --gradient-sage:  linear-gradient(135deg, hsl(95 30% 78%), hsl(95 22% 62%));
+  --gradient-cream: linear-gradient(180deg, hsl(38 50% 96%), hsl(38 40% 93%));
+  --gradient-gold:  linear-gradient(135deg, hsl(36 55% 60%), hsl(36 45% 42%));
+  --gradient-rose:  linear-gradient(135deg, hsl(348 60% 50%), hsl(348 65% 35%));
+
+  /* ── Shadows ── */
+  --shadow-elegant: 0 20px 60px -20px hsl(95 25% 25% / 0.25);
+  --shadow-gold:    0 10px 40px -10px hsl(36 55% 45% / 0.4);
+  --shadow-soft:    0 8px 30px -10px hsl(25 30% 18% / 0.15);
+
+  /* ── Sizing ── */
+  --radius: 0.75rem;
+  --transition-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ── Fonts ── */
+  --font-script:  'Great Vibes', cursive;
+  --font-display: 'Cinzel', serif;
+  --font-serif:   'Cormorant Garamond', serif;
+  --font-body:    'Cormorant Garamond', serif;
+
+  /* ── RSVP-card palette (kept as-is) ── */
+  --red:         #931F36;
+  --deep-red:    #6E1424;
+  --crimson:     #B0233E;
+  --gold:        #B8860B;
+  --gold-light:  #D4A017;
+  --gold-pale:   #F5E6C8;
+  --saffron:     #C97B27;
+  --ivory:       #FAF5E9;
+  --ivory-dark:  #E9DEC1;
+  --text-dark:   #2D1810;
+  --text-mid:    #604530;
+  --text-light:  #8B6F4E;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a { color: hsl(var(--primary)); text-decoration: none; }
+
+/* ── Section helpers — reference alternates cream & sage-soft ── */
+.section {
+  position: relative;
+  padding: 80px 24px;
+  overflow: hidden;
+}
+.section--cream { background-color: hsl(var(--cream)); }
+.section--sage  { background-color: hsl(var(--sage-soft)); }
+.section--gradient { background: var(--gradient-cream); }
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* Section eyebrow / title / tagline / emblem — match reference scale */
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: hsl(var(--accent));
+  text-align: center;
+}
+
+.section-title {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 1;
+  color: hsl(var(--rose-deep));
+  text-align: center;
+  margin: 8px 0 0;
+}
+
+.section-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  color: hsl(var(--muted-foreground));
+  text-align: center;
+  max-width: 640px;
+  margin: 16px auto 0;
+  line-height: 1.5;
+}
+
+.section-emblem {
+  text-align: center;
+  font-size: 18px;
+  color: hsl(var(--gold));
+  opacity: 0.8;
+  margin: 14px 0 28px;
+}
+
+/* Line + flower + line divider used under section titles */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0;
+}
+.section-divider .sd-line {
+  display: inline-block;
+  height: 1px;
+  width: 64px;
+  background: hsl(var(--gold-soft));
+}
+.section-divider .sd-bloom {
+  font-size: 18px;
+  color: hsl(var(--gold));
+}
+.section-divider--sm .sd-line  { width: 32px; }
+.section-divider--sm .sd-bloom { font-size: 16px; }
+.section-divider--lg .sd-line  { width: 80px; }
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: var(--gradient-rose);
+  color: hsl(var(--primary-foreground));
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s var(--transition-elegant), box-shadow 0.3s;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-elegant);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: transparent;
+  color: hsl(var(--primary));
+  border: 1px solid hsl(var(--primary) / 0.4);
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.btn-outline:hover {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+/* ── Card surface ── */
+.card {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ── Animations — match reference keyframes ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+/* Drifting petal across the viewport */
+@keyframes floatPetal {
+  0%   { transform: translateY(-10vh) translateX(0)    rotate(0deg);   opacity: 0; }
+  10%  { opacity: 0.9; }
+  90%  { opacity: 0.9; }
+  100% { transform: translateY(110vh) translateX(40px) rotate(360deg); opacity: 0; }
+}
+/* Gentle drift for in-section decor */
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50%      { transform: translateY(-8px) rotate(calc(var(--r, 0deg) + 4deg)); }
+}
+/* Pulse gold ring (CTA halo) */
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 0 0   hsl(var(--gold) / 0.4); }
+  50%      { box-shadow: 0 0 0 12px hsl(var(--gold) / 0); }
+}
+
+.float-petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  animation: floatPetal var(--d, 12s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Reveal-on-scroll — content is always visible, only a subtle lift */
+.reveal {
+  opacity: 1;
+  transform: translateY(14px);
+  transition: transform 0.7s var(--transition-elegant);
+}
+.reveal.is-visible {
+  transform: translateY(0);
+}
+
+/* ── 4-corner section decor (matches reference) ── */
+.section-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.section-decor span {
+  position: absolute;
+  opacity: 0.2;
+  pointer-events: none;
+}
+.section-decor .deco-tl { top: 24px;    left: 16px;  font-size: 36px; }
+.section-decor .deco-tr { top: 48px;    right: 24px; font-size: 30px; }
+.section-decor .deco-bl { bottom: 40px; left: 40px;  font-size: 30px; }
+.section-decor .deco-br { bottom: 24px; right: 16px; font-size: 36px; }
+
+/* ── Page-wide drifting petals layer (fixed across viewport) ── */
+.petal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  top: -10vh;
+  display: inline-block;
+  animation: floatPetal linear infinite;
+  filter: drop-shadow(0 2px 4px hsl(var(--ink) / 0.1));
+  will-change: transform, opacity;
+}
+
+/* ── Butterfly that flies across the viewport ── */
+@keyframes butterfly-fly {
+  0%   { transform: translate(-10vw, 60vh) rotate(-8deg) scale(1); }
+  20%  { transform: translate(20vw, 35vh) rotate(6deg)  scale(1.05); }
+  40%  { transform: translate(45vw, 55vh) rotate(-4deg) scale(0.95); }
+  60%  { transform: translate(65vw, 25vh) rotate(8deg)  scale(1.1); }
+  80%  { transform: translate(85vw, 45vh) rotate(-6deg) scale(1); }
+  100% { transform: translate(110vw, 30vh) rotate(4deg) scale(1); }
+}
+@keyframes butterfly-flap {
+  0%, 100% { transform: scaleX(1); }
+  50%      { transform: scaleX(0.55); }
+}
+.butterfly-path {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 40;
+  pointer-events: none;
+  animation: butterfly-fly 18s linear infinite;
+  will-change: transform;
+}
+.butterfly-wings {
+  display: inline-block;
+  animation: butterfly-flap 0.25s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* ── Responsive (match reference Tailwind breakpoints) ── */
+@media (min-width: 640px) {
+  body { font-size: 18px; }
+  .section-title { font-size: 60px; line-height: 1; }
+  .section-tagline { font-size: 20px; }
+}
+
+@media (min-width: 768px) {
+  .section { padding: 80px 24px; }
+}
+
+@media (max-width: 639px) {
+  .section { padding: 56px 16px; }
+}

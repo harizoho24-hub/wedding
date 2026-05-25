@@ -1,0 +1,75 @@
+/* Venue section — cream bg, eyebrow + script title + address + map +
+   gold "Get Directions" pill. Matches reference: py-20 px-6, text-center. */
+
+.venue-section { padding: 80px 24px; text-align: center; }
+
+.venue-inner { max-width: 980px; margin: 0 auto; }
+
+.venue-eyebrow {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 6px;
+  color: hsl(var(--sage-deep));
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+
+.venue-address {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.55;
+  color: hsl(var(--foreground));
+  margin: 6px auto 32px;
+  max-width: 720px;
+}
+@media (min-width: 640px) { .venue-address { font-size: 20px; } }
+
+.venue-map {
+  max-width: 900px;
+  margin: 0 auto 32px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid hsl(36 55% 75%);
+  box-shadow: var(--shadow-soft);
+  background: hsl(var(--cream));
+}
+.venue-map iframe {
+  width: 100%;
+  height: 380px;
+  border: 0;
+  display: block;
+}
+
+.venue-directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: var(--gradient-gold);
+  color: #fff;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 500;
+  box-shadow: var(--shadow-gold);
+  transition: transform 0.25s var(--transition-elegant), box-shadow 0.25s;
+}
+.venue-directions:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px hsl(36 55% 40% / 0.5);
+}
+.venue-directions-icon {
+  display: inline-flex;
+  transform: rotate(-25deg);
+  font-size: 14px;
+}
+
+@media (max-width: 639px) {
+  .venue-section { padding: 64px 16px; }
+  .venue-map iframe { height: 260px; }
+  .venue-address { font-size: 16px; padding: 0 8px; margin-bottom: 22px; }
+  .venue-directions { padding: 12px 24px; font-size: 12px; letter-spacing: 2.5px; }
+}
